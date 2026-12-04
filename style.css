@@ -1109,3 +1109,27 @@ input:focus, select:focus, textarea:focus {
   .news-columns { grid-template-columns: 1fr; }
   .news-card { padding: 20px; }
 }
+
+/* ===== Wielostronicowe widoki (osobne podstrony) ===== */
+.page-hidden { display: none !important; }
+.page-active {
+  animation: vmcPageFade 0.22s ease;
+  min-height: calc(100vh - 180px);
+}
+section[data-page].page-active { padding-top: 120px; }
+@keyframes vmcPageFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.nav-links { gap: 10px; }
+.nav-links a {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.nav-links a.active {
+  color: #ffffff;
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.25);
+}

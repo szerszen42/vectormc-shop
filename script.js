@@ -402,11 +402,58 @@ Zgłoszenie z oficjalnego sklepu VectorMc.`;
     }
   }
 
+  // ===== Wielostronicowa nawigacja (osobne widoki dla każdej zakładki) =====
+  const pageSections = Array.from(document.querySelectorAll('[data-page]'));
+  const navItems = Array.from(document.querySelectorAll('.nav-links a[data-nav]'));
+
+  function resolvePageFromHash(rawHash) {
+    const clean = (rawHash || '').replace(/^#/, '').trim().toLowerCase();
+    if (!clean || clean === 'start') return 'start';
+    if (clean === 'editions' || clean === 'zamow' || clean === 'sklep' || clean === 'ceny') return 'editions';
+    if (clean === 'comparison' || clean === 'porownanie') return 'comparison';
+    if (clean === 'news' || clean === 'nowosci') return 'news';
+    if (clean === 'how-it-works' || clean === 'jak-kupic') return 'how-it-works';
+    if (clean === 'faq') return 'faq';
+    return 'start';
+  }
+
+  function showShopPage(pageId, scrollTop = true) {
+    if (!pageSections.length) return;
+    pageSections.forEach(sec => {
+      const match = sec.getAttribute('data-page') === pageId;
+      sec.classList.toggle('page-hidden', !match);
+      sec.classList.toggle('page-active', match);
+    });
+    navItems.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('data-nav') === pageId);
+    });
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      const targetPage = resolvePageFromHash(href);
+      e.preventDefault();
+      if (window.location.hash !== '#' + targetPage) {
+        window.history.pushState(null, '', '#' + targetPage);
+      }
+      showShopPage(targetPage, true);
+    });
+  });
+
   updatePricingCards('30d');
+  showShopPage(resolvePageFromHash(window.location.hash), false);
+
   window.addEventListener('pageshow', restoreDraftOrder);
   window.addEventListener('hashchange', () => {
+    showShopPage(resolvePageFromHash(window.location.hash), true);
     if (window.location.hash === '#zamow') restoreDraftOrder();
   });
-  window.addEventListener('popstate', restoreDraftOrder);
+  window.addEventListener('popstate', () => {
+    showShopPage(resolvePageFromHash(window.location.hash), true);
+    restoreDraftOrder();
+  });
   restoreDraftOrder();
 });

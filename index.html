@@ -19,7 +19,7 @@
 
   <nav class="navbar">
     <div class="nav-container">
-      <a href="#" class="brand-logo">
+      <a href="#start" class="brand-logo" data-nav="start">
         <div class="logo-icon">⚡</div>
         <div class="brand-text">
           <span>Vector<span class="text-accent">Mc</span></span>
@@ -28,25 +28,26 @@
       </a>
 
       <div class="nav-links">
-        <a href="#editions">Wersje & Ceny</a>
-        <a href="#comparison">Porównanie Silników</a>
-        <a href="#news">Nowości</a>
-        <a href="#how-it-works">Jak Kupić i Aktywować</a>
-        <a href="#faq">FAQ</a>
+        <a href="#start" data-nav="start">Start</a>
+        <a href="#editions" data-nav="editions">Pakiety & Ceny</a>
+        <a href="#comparison" data-nav="comparison">Porównanie</a>
+        <a href="#news" data-nav="news">Nowości</a>
+        <a href="#how-it-works" data-nav="how-it-works">Jak Kupić</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
       </div>
 
       <div class="nav-actions" style="display: flex; gap: 10px; align-items: center;">
         <a href="https://discord.gg/KyvwQR3mU" target="_blank" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px; border-color: rgba(88, 101, 242, 0.4); background: rgba(88, 101, 242, 0.15); color: #818cf8; text-decoration: none;">
           <span>💬 Discord (#ticket-bot)</span>
         </a>
-        <a href="#editions" class="btn btn-primary btn-sm">
-          <span>🛒 Zobacz Ceny</span>
+        <a href="#editions" class="btn btn-primary btn-sm" data-nav="editions">
+          <span>🛒 Kup Pakiet</span>
         </a>
       </div>
     </div>
   </nav>
 
-  <header class="hero-section">
+  <header class="hero-section" id="start" data-page="start">
     <div class="container hero-content">
       <div class="hero-badge">
         <span class="pulse-dot"></span>
@@ -87,17 +88,20 @@
       </div>
 
       <div class="hero-buttons">
-        <a href="#editions" class="btn btn-primary btn-lg">
-          <span>🔥 Zobacz Dostępne Edycje i Ceny</span>
+        <a href="#editions" class="btn btn-primary btn-lg" data-nav="editions">
+          <span>🔥 Wybierz Pakiet i Kup</span>
         </a>
-        <a href="#comparison" class="btn btn-secondary btn-lg">
+        <a href="#news" class="btn btn-secondary btn-lg" data-nav="news">
+          <span>✨ Zobacz Nowości</span>
+        </a>
+        <a href="#comparison" class="btn btn-secondary btn-lg" data-nav="comparison">
           <span>⚖️ Porównaj Node.js vs Rust</span>
         </a>
       </div>
     </div>
   </header>
 
-  <section class="duration-section" id="editions">
+  <section class="duration-section" id="editions" data-page="editions">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">ELASTYCZNE PLANY</span>
@@ -243,7 +247,7 @@
     </div>
   </section>
 
-  <section class="comparison-section" id="comparison">
+  <section class="comparison-section" id="comparison" data-page="comparison">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">DOKŁADNE ZESTAWIENIE</span>
@@ -319,7 +323,7 @@
     </div>
   </section>
 
-  <section class="news-section" id="news">
+  <section class="news-section" id="news" data-page="news">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">CO NOWEGO</span>
@@ -373,7 +377,7 @@
     </div>
   </section>
 
-  <section class="steps-section" id="how-it-works">
+  <section class="steps-section" id="how-it-works" data-page="how-it-works">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">PROSTY PROCES</span>
@@ -413,7 +417,7 @@
     </div>
   </section>
 
-  <section class="faq-section" id="faq">
+  <section class="faq-section" id="faq" data-page="faq">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">PYTANIA I ODPOWIEDZI</span>
