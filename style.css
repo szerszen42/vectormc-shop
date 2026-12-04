@@ -1078,3 +1078,34 @@ input:focus, select:focus, textarea:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Nowości / Changelog ===== */
+.news-section { padding: 80px 0; }
+.news-card { padding: 32px; }
+.news-card-head {
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;
+  padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--bg-card-border);
+}
+.news-card-head h3 { font-size: 26px; font-weight: 800; margin-top: 8px; }
+.news-badge {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
+  color: var(--accent-green); background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 10px; border-radius: 999px;
+}
+.news-date { color: var(--text-muted); font-size: 14px; font-weight: 500; }
+.news-columns { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; }
+.news-col-title { font-size: 17px; font-weight: 800; margin-bottom: 14px; }
+.news-col-title.added { color: var(--accent-cyan); }
+.news-col-title.fixed { color: var(--accent-gold); }
+.news-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.news-list li {
+  position: relative; padding: 10px 14px 10px 34px; font-size: 14.5px; line-height: 1.5;
+  color: var(--text-muted); background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px;
+}
+.news-list li::before { content: '✔'; position: absolute; left: 12px; top: 10px; color: var(--accent-green); font-weight: 800; }
+.news-list li strong { color: var(--text-main); }
+@media (max-width: 900px) {
+  .news-columns { grid-template-columns: 1fr; }
+  .news-card { padding: 20px; }
+}
