@@ -26,6 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
   const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+  const mobileNavBackdrop = document.getElementById('mobile-nav-backdrop');
+  const orderLegalConsent = document.getElementById('order-legal-consent');
 
   const legalModalOverlay = document.getElementById('legal-modal-overlay');
   const legalModalTitle = document.getElementById('legal-modal-title');
@@ -174,6 +176,14 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenuToggle.setAttribute('aria-label', open ? 'Zamknij menu nawigacji' : 'Otwórz menu nawigacji');
     mobileNavDrawer.classList.toggle('is-open', open);
     mobileNavDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (mobileNavBackdrop) {
+      mobileNavBackdrop.classList.toggle('is-open', open);
+      mobileNavBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+  }
+
+  if (mobileNavBackdrop) {
+    mobileNavBackdrop.addEventListener('click', () => setMobileMenuOpen(false));
   }
 
   if (mobileMenuToggle) {
@@ -301,6 +311,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!hwid || hwid.length < 6) {
         showOrderError('Wklej poprawny kod HWID komputera (użyj przycisku komendy PowerShell powyżej).');
         if (orderHwid) orderHwid.focus();
+        return;
+      }
+
+      if (orderLegalConsent && !orderLegalConsent.checked) {
+        showOrderError('Zaznacz wymaganą zgodę na Regulamin oraz natychmiastową aktywację licencji (art. 38 pkt 13).');
+        orderLegalConsent.focus();
         return;
       }
 
@@ -476,8 +492,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  if (orderLegalConsent) {
+    orderLegalConsent.addEventListener('change', clearOrderError);
+  }
+
   document.querySelectorAll('[data-legal]').forEach(trigger => {
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       openLegalModal(trigger.getAttribute('data-legal'));
     });
   });

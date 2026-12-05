@@ -3,13 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VectorMc Store - Profesjonalne Boty Minecraft (Node.js & Rust Edition)</title>
+  <title>VectorMc Store - Profesjonalne Boty Minecraft (Node.js &amp; Rust Edition)</title>
+  <meta name="description" content="Oficjalny sklep VectorMc Bot Suite. Profesjonalne boty Minecraft z panelem Web GUI, autonomicznym Baritone, trybem Ghost 24/7, proxy SOCKS5 i natychmiastową aktywacją HWID. Licencje już od 2.50 PLN.">
+  <meta name="theme-color" content="#3b82f6">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="VectorMc Bot Suite">
+  <meta property="og:title" content="VectorMc Store – Profesjonalne Boty Minecraft (Node.js &amp; Rust)">
+  <meta property="og:description" content="Nowoczesny panel Web GUI, autonomiczne kopanie Baritone, Ghost 24/7, Proxy SOCKS5 Blender i aktywacja HWID w 1 sekundę. Sprawdź pakiety Standard i PRO już od 2.50 PLN!">
+  <meta property="og:url" content="https://vectormc-shop.onrender.com/">
+  <meta property="og:image" content="https://vectormc-shop.onrender.com/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VectorMc Store – Profesjonalne Boty Minecraft (Node.js &amp; Rust)">
+  <meta name="twitter:description" content="Web GUI, Baritone, Ghost 24/7, Proxy SOCKS5 i aktywacja HWID w 1 sekundę przez Stripe (BLIK / Karta).">
+  <meta name="twitter:image" content="https://vectormc-shop.onrender.com/og-preview.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4.0">
+  <link rel="stylesheet" href="style.css?v=4.1">
 </head>
 <body>
 
@@ -57,6 +72,7 @@
   </nav>
 
   <!-- ===== MOBILE NAVIGATION DRAWER ===== -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
   <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
     <nav class="mobile-nav-links" aria-label="Menu mobilne">
       <a href="#start" data-nav="start">
@@ -152,6 +168,114 @@
           <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
           <span>Porównaj Node.js vs Rust</span>
         </a>
+      </div>
+
+      <!-- Podgląd interfejsu Web GUI & Baritone -->
+      <div class="gui-showcase">
+        <div class="gui-showcase-head">
+          <span class="section-tag">PODGLĄD PANELU APLIKACJI</span>
+          <h2>Nowoczesny Panel Web GUI &amp; Baritone</h2>
+          <p>Zarządzaj dziesiątkami botów, proxy SOCKS5, czatem grupowym i autonomicznym kopaniem z jednego czytelnego okna (Edge App Mode).</p>
+        </div>
+
+        <div class="gui-window glass-card" aria-label="Podgląd panelu VectorMc Web GUI">
+          <div class="gui-titlebar">
+            <div class="gui-dots" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="gui-url mono">VectorMc PRO v3.0 • Edge App Mode (Rust x64)</div>
+            <div class="gui-status-pill">
+              <span class="pulse-dot"></span>
+              <span>36 Botów Online • 512 MB RAM</span>
+            </div>
+          </div>
+
+          <div class="gui-body">
+            <div class="gui-col-main">
+              <div class="gui-panel-block">
+                <div class="gui-block-title">
+                  <span>Aktywne Boty (Tryb Ghost 24/7)</span>
+                  <span class="gui-tag-green">Auto-Reconnect ON</span>
+                </div>
+                <div class="gui-bot-rows">
+                  <div class="gui-bot-row">
+                    <span class="bot-name mono">Miner_01</span>
+                    <span class="bot-task">Baritone: Diamenty (Y: -54)</span>
+                    <span class="bot-meta mono">14 MB • 28 ms</span>
+                  </div>
+                  <div class="gui-bot-row">
+                    <span class="bot-name mono">Farm_AFK_02</span>
+                    <span class="bot-task">Anti-AFK + KillAura (Mob Farm)</span>
+                    <span class="bot-meta mono">15 MB • 31 ms</span>
+                  </div>
+                  <div class="gui-bot-row">
+                    <span class="bot-name mono">Scout_Proxy_03</span>
+                    <span class="bot-task">SOCKS5 Rotacja • Auto-Join</span>
+                    <span class="bot-meta mono">13 MB • 42 ms</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gui-panel-block">
+                <div class="gui-block-title">
+                  <span>Chat Grupowy &amp; Komendy Zdalne</span>
+                  <span class="gui-tag-cyan">Zaznaczono: 12 botów</span>
+                </div>
+                <div class="gui-chat-log mono">
+                  <div><span class="log-time">[21:14]</span> <span class="log-ok">[Baritone]</span> Wykopano: Diament x6 • Auto-Naprawa kilofa: OK</div>
+                  <div><span class="log-time">[21:15]</span> <span class="log-info">[Proxy]</span> Rotacja SOCKS5 zakończona bez utraty sesji</div>
+                  <div><span class="log-time">[21:15]</span> <span class="log-ok">[Webhook]</span> Wysłano raport salda konta na Discord</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gui-col-side">
+              <div class="gui-panel-block">
+                <div class="gui-block-title">
+                  <span>Panel Baritone (90+ bloków)</span>
+                </div>
+                <div class="gui-chips">
+                  <span class="gui-chip active">Diamenty</span>
+                  <span class="gui-chip active">Netherite</span>
+                  <span class="gui-chip active">Żelazo</span>
+                  <span class="gui-chip">Złoto</span>
+                  <span class="gui-chip">Szmaragdy</span>
+                  <span class="gui-chip">Drewno</span>
+                </div>
+                <div class="gui-toggles">
+                  <div class="gui-toggle-row"><span>Auto-Narzędzia &amp; Efficiency</span><span class="toggle-on">WŁ.</span></div>
+                  <div class="gui-toggle-row"><span>Anti-Xray &amp; Omijanie lawy</span><span class="toggle-on">WŁ.</span></div>
+                  <div class="gui-toggle-row"><span>Auto-Jedzenie &amp; Zbieranie dropu</span><span class="toggle-on">WŁ.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-explore-grid">
+          <a href="#editions" class="explore-card" data-nav="editions">
+            <span class="explore-label">Cennik</span>
+            <strong>Pakiety od 2.50 PLN</strong>
+            <span>1 Dzień, 7 Dni lub 30 Dni</span>
+          </a>
+          <a href="#comparison" class="explore-card" data-nav="comparison">
+            <span class="explore-label">Technologia</span>
+            <strong>Node.js vs Rust</strong>
+            <span>Porównaj 10 parametrów</span>
+          </a>
+          <a href="#how-it-works" class="explore-card" data-nav="how-it-works">
+            <span class="explore-label">Instrukcja</span>
+            <strong>Zakup w 4 krokach</strong>
+            <span>Aktywacja HWID w 1 sek.</span>
+          </a>
+          <a href="#faq" class="explore-card" data-nav="faq">
+            <span class="explore-label">Pomoc</span>
+            <strong>Najczęstsze pytania</strong>
+            <span>Non-Premium, HWID, Anti-Ban</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -561,7 +685,9 @@
             </span>
           </button>
           <div class="faq-answer">
-            <p>Tak! Obie wersje bota obsługują zarówno konta i serwery Non-Premium (dowolny nick, automatyczna rejestracja/logowanie), jak i serwery z autoryzacją online.</p>
+            <div class="faq-answer-inner">
+              <p>Tak! Obie wersje bota obsługują zarówno konta i serwery Non-Premium (dowolny nick, automatyczna rejestracja/logowanie), jak i serwery z autoryzacją online.</p>
+            </div>
           </div>
         </div>
 
@@ -573,7 +699,9 @@
             </span>
           </button>
           <div class="faq-answer">
-            <p>Licencja powiązana jest z unikalnym sprzętowym identyfikatorem komputera (płyta główna/BIOS). W przypadku wymiany podzespołów lub komputera wystarczy dołączyć na nasz Discord i otworzyć ticket na kanale <strong>#ticket-bot</strong> lub napisać na nasz e-mail – licencja zostanie bezpłatnie przepisana na Twój nowy sprzęt.</p>
+            <div class="faq-answer-inner">
+              <p>Licencja powiązana jest z unikalnym sprzętowym identyfikatorem komputera (płyta główna/BIOS). W przypadku wymiany podzespołów lub komputera wystarczy dołączyć na nasz Discord i otworzyć ticket na kanale <strong>#ticket-bot</strong> lub napisać na nasz e-mail – licencja zostanie bezpłatnie przepisana na Twój nowy sprzęt.</p>
+            </div>
           </div>
         </div>
 
@@ -585,7 +713,9 @@
             </span>
           </button>
           <div class="faq-answer">
-            <p>Zgodnie z systemem bezpieczeństwa, po zakończeniu ważności licencji program natychmiast zatrzymuje wszystkie boty i wyświetla na ekranie okno z kodem HWID do przedłużenia, który jest automatycznie kopiowany do Twojego schowka.</p>
+            <div class="faq-answer-inner">
+              <p>Zgodnie z systemem bezpieczeństwa, po zakończeniu ważności licencji program natychmiast zatrzymuje wszystkie boty i wyświetla na ekranie okno z kodem HWID do przedłużenia, który jest automatycznie kopiowany do Twojego schowka.</p>
+            </div>
           </div>
         </div>
 
@@ -597,7 +727,9 @@
             </span>
           </button>
           <div class="faq-answer">
-            <p>Język Rust kompiluje się bezpośrednio do natywnego kodu maszynowego bez ciężkiego środowiska uruchomieniowego. Dzięki temu bot zużywa jedynie ułamek pamięci RAM (śr. ~15 MB zamiast ~200 MB w Node.js) i pozwala uruchomić nawet 50–100+ botów jednocześnie na zwykłym domowym komputerze bez żadnych zacięć.</p>
+            <div class="faq-answer-inner">
+              <p>Język Rust kompiluje się bezpośrednio do natywnego kodu maszynowego bez ciężkiego środowiska uruchomieniowego. Dzięki temu bot zużywa jedynie ułamek pamięci RAM (śr. ~15 MB zamiast ~200 MB w Node.js) i pozwala uruchomić nawet 50–100+ botów jednocześnie na zwykłym domowym komputerze bez żadnych zacięć.</p>
+            </div>
           </div>
         </div>
 
@@ -609,7 +741,9 @@
             </span>
           </button>
           <div class="faq-answer">
-            <p>Tak, bot posiada losowe opóźnienia pakietów, ludzkie ruchy głową i ciałem (Anti-AFK), wsparcie dla rotacji proxy SOCKS5 (każdy bot z osobnym adresem IP) oraz omijanie zabezpieczeń CAPTCHA i menu logowania serwerów.</p>
+            <div class="faq-answer-inner">
+              <p>Tak, bot posiada losowe opóźnienia pakietów, ludzkie ruchy głową i ciałem (Anti-AFK), wsparcie dla rotacji proxy SOCKS5 (każdy bot z osobnym adresem IP) oraz omijanie zabezpieczeń CAPTCHA i menu logowania serwerów.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -738,6 +872,18 @@
             <span id="order-form-error-text"></span>
           </div>
 
+          <div class="consent-row">
+            <input type="checkbox" id="order-legal-consent" required>
+            <label for="order-legal-consent">
+              Akceptuję
+              <button type="button" class="inline-legal-btn" data-legal="terms">Regulamin</button>,
+              <button type="button" class="inline-legal-btn" data-legal="privacy">Politykę prywatności</button>
+              i
+              <button type="button" class="inline-legal-btn" data-legal="refunds">Zasady zwrotów</button>
+              oraz wyrażam zgodę na natychmiastową aktywację treści cyfrowej przed upływem 14 dni (utrata prawa odstąpienia – art. 38 pkt 13). <span class="required-star">*</span>
+            </label>
+          </div>
+
           <div class="checkout-box">
             <div class="order-summary-bar" id="order-summary-bar">
               <div class="summary-meta">
@@ -774,14 +920,6 @@
               Łączenie ze Stripe Checkout... Proszę czekać...
             </div>
           </div>
-
-          <p class="modal-legal-note">
-            Przechodząc do płatności akceptujesz
-            <button type="button" class="inline-legal-btn" data-legal="terms">Regulamin</button>,
-            <button type="button" class="inline-legal-btn" data-legal="privacy">Politykę prywatności</button>
-            oraz
-            <button type="button" class="inline-legal-btn" data-legal="refunds">Zasady zwrotów</button>.
-          </p>
 
           <div class="modal-discord-fallback">
             Inna metoda płatności lub pytanie?
@@ -900,7 +1038,7 @@
     </div>
   </footer>
 
-  <script src="prices_config.js?v=4.0"></script>
-  <script src="script.js?v=4.0"></script>
+  <script src="prices_config.js?v=4.1"></script>
+  <script src="script.js?v=4.1"></script>
 </body>
 </html>
