@@ -1786,10 +1786,11 @@ input:focus, select:focus, textarea:focus {
 }
 
 .start-explore-grid {
-  margin-top: 24px;
+  margin-top: 52px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+  text-align: left;
 }
 
 /* ===== REAL SCREENSHOT GALLERY & LIGHTBOX ===== */
