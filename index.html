@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4.0">
 </head>
 <body>
 
@@ -17,36 +17,82 @@
   <div class="bg-glow bg-glow-2"></div>
   <div class="grid-overlay"></div>
 
+  <!-- ===== NAVBAR ===== -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="#start" class="brand-logo" data-nav="start">
-        <div class="logo-icon">⚡</div>
+        <div class="logo-icon" aria-hidden="true">
+          <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
         <div class="brand-text">
           <span>Vector<span class="text-accent">Mc</span></span>
           <span class="brand-sub">BOT SUITE</span>
         </div>
       </a>
 
-      <div class="nav-links">
+      <div class="nav-links" aria-label="Nawigacja główna">
         <a href="#start" data-nav="start">Start</a>
-        <a href="#editions" data-nav="editions">Pakiety & Ceny</a>
+        <a href="#editions" data-nav="editions">Pakiety &amp; Ceny</a>
         <a href="#comparison" data-nav="comparison">Porównanie</a>
         <a href="#news" data-nav="news">Nowości</a>
         <a href="#how-it-works" data-nav="how-it-works">Jak Kupić</a>
         <a href="#faq" data-nav="faq">FAQ</a>
       </div>
 
-      <div class="nav-actions" style="display: flex; gap: 10px; align-items: center;">
-        <a href="https://discord.gg/KyvwQR3mU" target="_blank" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px; border-color: rgba(88, 101, 242, 0.4); background: rgba(88, 101, 242, 0.15); color: #818cf8; text-decoration: none;">
-          <span>💬 Discord (#ticket-bot)</span>
+      <div class="nav-actions">
+        <a href="https://discord.gg/KyvwQR3mU" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-discord-nav">
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Discord (#ticket-bot)</span>
         </a>
-        <a href="#editions" class="btn btn-primary btn-sm" data-nav="editions">
-          <span>🛒 Kup Pakiet</span>
+        <a href="#editions" class="btn btn-primary btn-sm btn-nav-buy" data-nav="editions">
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span>Kup Pakiet</span>
         </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Otwórz menu nawigacji" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg class="svg-icon svg-icon-md icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg class="svg-icon svg-icon-md icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </nav>
 
+  <!-- ===== MOBILE NAVIGATION DRAWER ===== -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="Menu mobilne">
+      <a href="#start" data-nav="start">
+        <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Start</span>
+      </a>
+      <a href="#editions" data-nav="editions">
+        <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>Pakiety &amp; Ceny</span>
+      </a>
+      <a href="#comparison" data-nav="comparison">
+        <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+        <span>Porównanie</span>
+      </a>
+      <a href="#news" data-nav="news">
+        <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span>Nowości</span>
+      </a>
+      <a href="#how-it-works" data-nav="how-it-works">
+        <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>Jak Kupić</span>
+      </a>
+      <a href="#faq" data-nav="faq">
+        <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span>FAQ</span>
+      </a>
+    </nav>
+    <div class="mobile-nav-actions">
+      <a href="https://discord.gg/KyvwQR3mU" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block btn-discord-nav">
+        <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Discord (#ticket-bot)</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== START / HERO ===== -->
   <header class="hero-section" id="start" data-page="start">
     <div class="container hero-content">
       <div class="hero-badge">
@@ -60,47 +106,57 @@
       </h1>
 
       <p class="hero-desc">
-        Niezawodne boty z nowoczesnym panelem okienkowym <strong>Web GUI</strong>, omijaniem Anti-AFK, auto-reconnectem, blenderem proxy SOCKS5, trybem Ghost 24/7 oraz KillAurą.
+        Niezawodne boty z nowoczesnym panelem okienkowym <strong>Web GUI</strong>, autonomicznym <strong>Baritone</strong>, omijaniem Anti-AFK, auto-reconnectem, blenderem proxy SOCKS5, trybem Ghost 24/7 oraz KillAurą.
       </p>
 
       <div class="hero-highlights">
         <div class="highlight-item">
-          <span class="icon">⚡</span>
+          <span class="icon-box" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
           <div>
             <strong>Do Wyboru 2 Silniki</strong>
             <p>Klasyczny Node.js lub Ultra-Szybki Rust</p>
           </div>
         </div>
         <div class="highlight-item">
-          <span class="icon">🛡️</span>
+          <span class="icon-box" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
           <div>
             <strong>Licencja HWID</strong>
             <p>Bezpieczna aktywacja powiązana ze sprzętem</p>
           </div>
         </div>
         <div class="highlight-item">
-          <span class="icon">🤖</span>
+          <span class="icon-box" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+          </span>
           <div>
-            <strong>Multi-Bot & Tryb Ghost 24/7</strong>
+            <strong>Multi-Bot &amp; Tryb Ghost 24/7</strong>
             <p>Masowe logowanie i praca w tle bez lagów</p>
           </div>
         </div>
       </div>
 
       <div class="hero-buttons">
-        <a href="#editions" class="btn btn-primary btn-lg" data-nav="editions">
-          <span>🔥 Wybierz Pakiet i Kup</span>
+        <a href="#editions" class="btn btn-primary btn-glow btn-lg" data-nav="editions">
+          <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span>Wybierz Pakiet i Kup</span>
         </a>
         <a href="#news" class="btn btn-secondary btn-lg" data-nav="news">
-          <span>✨ Zobacz Nowości</span>
+          <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <span>Zobacz Nowości</span>
         </a>
         <a href="#comparison" class="btn btn-secondary btn-lg" data-nav="comparison">
-          <span>⚖️ Porównaj Node.js vs Rust</span>
+          <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+          <span>Porównaj Node.js vs Rust</span>
         </a>
       </div>
     </div>
   </header>
 
+  <!-- ===== EDITIONS & PRICING ===== -->
   <section class="duration-section" id="editions" data-page="editions">
     <div class="container">
       <div class="section-header">
@@ -109,12 +165,13 @@
         <p>Wszystkie licencje są generowane i zabezpieczane unikalnym kodem HWID Twojego komputera.</p>
       </div>
 
-      <div class="duration-selector-bar">
+      <div class="duration-selector-bar" role="group" aria-label="Okres ważności licencji">
         <button type="button" class="duration-btn" data-duration="1d">
           <span class="badge-tag">Test</span>
           <span class="duration-title">1 Dzień</span>
         </button>
         <button type="button" class="duration-btn" data-duration="7d">
+          <span class="badge-tag standard">Tydzień</span>
           <span class="duration-title">7 Dni (1 Tydzień)</span>
         </button>
         <button type="button" class="duration-btn active" data-duration="30d">
@@ -134,38 +191,38 @@
               <span class="price-val" id="price-node-val">10 PLN</span>
               <span class="price-period" id="price-node-period">/ za 30 dni</span>
             </div>
-            <p class="price-note">Idealne rozwiązanie dla osób szukających prostego, sprawdzonego bota na 1-3 konta.</p>
+            <p class="price-note">Idealne rozwiązanie dla osób szukających prostego, sprawdzonego bota na 1–3 konta.</p>
           </div>
 
           <div class="card-divider"></div>
 
           <ul class="features-list">
             <li>
-              <span class="check-icon">✓</span>
-              <span><strong>Silnik Node.js (Mineflayer)</strong> – stabilny i sprawdzony</span>
+              <span class="check-icon" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Silnik Node.js (Mineflayer)</strong> – stabilny i sprawdzony (śr. ~200 MB RAM na bota)</span>
             </li>
             <li>
-              <span class="check-icon">✓</span>
+              <span class="check-icon" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span><strong>Nowoczesny Panel Okienkowy Web GUI</strong> w przeglądarce</span>
             </li>
             <li>
-              <span class="check-icon">✓</span>
-              <span><strong>Anti-AFK & Komendy</strong> (!goto, !follow, !stop, !jump)</span>
+              <span class="check-icon" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Baritone, Anti-AFK &amp; Komendy</strong> (!goto, !follow, !stop, !jump)</span>
             </li>
             <li>
-              <span class="check-icon">✓</span>
+              <span class="check-icon" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span><strong>Obsługa Proxy SOCKS5 / SOCKS4</strong> z testerem pingu</span>
             </li>
             <li>
-              <span class="check-icon">✓</span>
-              <span><strong>Obsługa 1-3 botów</strong> jednocześnie</span>
+              <span class="check-icon" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Obsługa 1–3 botów</strong> jednocześnie na jednym komputerze</span>
             </li>
             <li>
-              <span class="check-icon">✓</span>
-              <span><strong>Skróty na Pulpicie</strong> – brak skomplikowanej instalacji</span>
+              <span class="check-icon" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Instalator + Skrót na Pulpicie</strong> – szybkie uruchomienie (lub wersja ZIP)</span>
             </li>
             <li>
-              <span class="check-icon">✓</span>
+              <span class="check-icon" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span><strong>Licencja HWID</strong> powiązana z Twoim komputerem</span>
             </li>
           </ul>
@@ -178,67 +235,74 @@
         </div>
 
         <div class="pricing-card card-rust featured" id="card-rust">
-          <div class="featured-ribbon">🔥 POLECAMY - NAJWYŻSZA WYDAJNOŚĆ</div>
-          
+          <div class="featured-ribbon">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <span>POLECAMY – NAJWYŻSZA WYDAJNOŚĆ</span>
+          </div>
+
           <div class="card-header">
-            <div class="card-badge premium-badge">⚡ Wersja PRO / Premium</div>
+            <div class="card-badge premium-badge">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Wersja PRO / Premium</span>
+            </div>
             <h3 class="card-title">VectorMc PRO</h3>
             <p class="card-sub">Natywny Silnik w języku Rust (Rust Edition)</p>
             <div class="card-price-box">
               <span class="price-val premium-price" id="price-rust-val">20 PLN</span>
               <span class="price-period" id="price-rust-period">/ za 30 dni</span>
             </div>
-            <p class="price-note">Stworzony do masowego farmingu, dziesiątek botów na raz, zero lagów i minimalny RAM.</p>
+            <p class="price-note">Stworzony do masowego farmingu, dziesiątek botów naraz, bez lagów i z minimalnym RAM.</p>
           </div>
 
           <div class="card-divider"></div>
 
           <ul class="features-list premium-features">
             <li>
-              <span class="check-icon gold">★</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span><strong>Ultra-wydajny Silnik w języku Rust</strong> (Natywny kod maszynowy x64)</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span><strong>Multi-Bot bez ograniczeń</strong> – odpalaj 10, 50, a nawet 100+ botów na jednym PC!</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
-              <span><strong>Zerowe zużycie pamięci RAM</strong> (zaledwie ~15 MB na bota zamiast 200 MB!)</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span><strong>Minimalne zużycie pamięci RAM</strong> (śr. ~15 MB na bota zamiast ~200 MB w Node.js!)</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span><strong>SOCKS5 Proxy Blender z Auto-Rotacją</strong> i inteligentnym wykrywaniem banów</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
-              <span><strong>Tryb Ghost 24/7 & KillAura</strong> – praca w tle po zamknięciu okna, auto-atak i zdalne komendy</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span><strong>Tryb Ghost 24/7 &amp; KillAura</strong> – praca w tle po zamknięciu okna, auto-atak i zdalne komendy</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
-              <span><strong>Auto-Join & Omijanie Menu</strong> (automatyczny wybór slotów w GUI serwera)</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span><strong>Auto-Join &amp; Omijanie Menu</strong> (automatyczny wybór slotów w GUI serwera)</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span><strong>Dedykowane Okno Aplikacji (Edge App Mode)</strong> – uruchamia się jak natywny program</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
-              <span><strong>Discord Webhooks</strong> – powiadomienia na Twój kanał o wejściu, zgonie i balu $</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span><strong>Discord Webhooks</strong> – powiadomienia na Twój kanał o wejściu, zgonie i saldzie konta</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span><strong>Wbudowany Strażnik Licencji HWID</strong> – autostop i natychmiastowe kopiowanie HWID</span>
             </li>
             <li>
-              <span class="check-icon gold">★</span>
+              <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span><strong>Priorytetowe Wsparcie na Discord (#ticket-bot)</strong> i stałe aktualizacje silnika</span>
             </li>
           </ul>
 
           <div class="card-action">
             <button type="button" class="btn btn-primary btn-glow btn-block" onclick="openOrderModal('rust')">
-              <span>🚀 Zamów Wersję PRO (Rust)</span>
+              <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+              <span>Zamów Wersję PRO (Rust)</span>
             </button>
           </div>
         </div>
@@ -247,6 +311,7 @@
     </div>
   </section>
 
+  <!-- ===== COMPARISON ===== -->
   <section class="comparison-section" id="comparison" data-page="comparison">
     <div class="container">
       <div class="section-header">
@@ -261,8 +326,13 @@
             <thead>
               <tr>
                 <th>Cecha / Parametr</th>
-                <th class="col-node">Wersja Zwykła (Node.js)</th>
-                <th class="col-rust highlight-col">VectorMc PRO (Rust) 👑</th>
+                <th class="col-node">VectorMc Standard (Node.js)</th>
+                <th class="col-rust highlight-col">
+                  <span class="th-inner">
+                    <span>VectorMc PRO (Rust)</span>
+                    <svg class="svg-icon svg-icon-sm text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                  </span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -273,13 +343,13 @@
               </tr>
               <tr>
                 <td><strong>Zużycie pamięci RAM na 1 bota</strong></td>
-                <td>~150 MB - 300 MB</td>
-                <td class="highlight-col"><span class="text-green font-bold">~12 MB - 20 MB (Nawet 15x mniej!)</span></td>
+                <td>~150 – 250 MB (śr. ~200 MB)</td>
+                <td class="highlight-col"><span class="text-green font-bold">~12 – 20 MB (śr. ~15 MB — nawet 13x mniej!)</span></td>
               </tr>
               <tr>
                 <td><strong>Maksymalna liczba botów na PC</strong></td>
-                <td>1 - 5 botów</td>
-                <td class="highlight-col"><span class="text-green font-bold">50 - 100+ botów płynnie</span></td>
+                <td>1 – 3 boty</td>
+                <td class="highlight-col"><span class="text-green font-bold">50 – 100+ botów płynnie</span></td>
               </tr>
               <tr>
                 <td><strong>Zużycie procesora (CPU)</strong></td>
@@ -289,26 +359,26 @@
               <tr>
                 <td><strong>Obsługa Serwerów Proxy</strong></td>
                 <td>SOCKS5 / SOCKS4 ręczne</td>
-                <td class="highlight-col"><span class="text-accent font-bold">Zaawansowany Proxy Blender & Auto-Rotacja</span></td>
+                <td class="highlight-col"><span class="text-accent font-bold">Zaawansowany Proxy Blender &amp; Auto-Rotacja</span></td>
               </tr>
               <tr>
-                <td><strong>Tryb Ghost 24/7 & KillAura</strong></td>
+                <td><strong>Tryb Ghost 24/7 &amp; KillAura</strong></td>
                 <td>Podstawowe</td>
-                <td class="highlight-col"><span class="text-accent font-bold">Pełna praca w tle, zdalne /msg & zaawansowana KillAura</span></td>
+                <td class="highlight-col"><span class="text-accent font-bold">Pełna praca w tle, zdalne /msg &amp; zaawansowana KillAura</span></td>
               </tr>
               <tr>
                 <td><strong>Omijanie Menu Serwerowych (Auto-Join)</strong></td>
                 <td>Ręczne komendy</td>
-                <td class="highlight-col"><span class="text-green font-bold">Pełne automatyczne klikanie slotów & okien</span></td>
+                <td class="highlight-col"><span class="text-green font-bold">Pełne automatyczne klikanie slotów &amp; okien</span></td>
               </tr>
               <tr>
                 <td><strong>Discord Webhooki</strong></td>
                 <td>Podstawowe</td>
-                <td class="highlight-col"><span class="text-green font-bold">Pełne statusy, saldo konta $, ping, kick logi</span></td>
+                <td class="highlight-col"><span class="text-green font-bold">Pełne statusy, saldo konta, ping, kick logi</span></td>
               </tr>
               <tr>
                 <td><strong>Format Uruchamiania</strong></td>
-                <td>Folder skryptu / konsola</td>
+                <td>Instalator / Skrót na Pulpicie + okno przeglądarki</td>
                 <td class="highlight-col"><span class="text-green font-bold">Pojedynczy plik .EXE + Dedykowana Aplikacja Edge</span></td>
               </tr>
               <tr>
@@ -320,9 +390,24 @@
           </table>
         </div>
       </div>
+
+      <div class="section-cta-banner">
+        <div class="section-cta-text">
+          <h3>Gotowy wybrać swój silnik?</h3>
+          <p>Sprawdź ceny dla licencji 1-dniowej, tygodniowej i miesięcznej — aktywacja trwa 1 sekundę.</p>
+        </div>
+        <div class="section-cta-actions">
+          <a href="#editions" class="btn btn-secondary" data-nav="editions">Zobacz Cennik</a>
+          <button type="button" class="btn btn-primary btn-glow" onclick="openOrderModal('rust')">
+            <span>Zamów VectorMc PRO</span>
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- ===== NEWS / CHANGELOG ===== -->
   <section class="news-section" id="news" data-page="news">
     <div class="container">
       <div class="section-header">
@@ -335,48 +420,68 @@
         <div class="news-card-head">
           <div>
             <span class="news-badge">NAJNOWSZA AKTUALIZACJA</span>
-            <h3>Baritone + Chat Grupowy (PRO & Standard)</h3>
+            <h3>Baritone + Chat Grupowy (PRO &amp; Standard)</h3>
           </div>
-          <span class="news-date">4 grudnia 2026 • VectorMc PRO & Standard</span>
+          <span class="news-date">4 grudnia 2026 • VectorMc PRO &amp; Standard</span>
         </div>
 
         <div class="news-columns">
           <div class="news-col">
-            <h4 class="news-col-title added">✨ Dodano</h4>
+            <h4 class="news-col-title added">
+              <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Dodano</span>
+            </h4>
             <ul class="news-list">
-              <li><strong>Baritone – autonomiczne kopanie.</strong> Bot sam szuka rud i kopie wybrane surowce (diamenty, żelazo, netherite, drewno i wiele innych) oraz drąży tunele i podąża za graczem.</li>
-              <li><strong>Katalog ponad 90 bloków.</strong> Zaznacz dowolne bloki z listy, a bot będzie kopał tylko to, co wybierzesz.</li>
-              <li><strong>Prosty panel Baritone.</strong> Czytelny układ, start jednym kliknięciem, pauza i zatrzymanie oraz ustawienia opisane po polsku.</li>
-              <li><strong>Auto-Narzędzia.</strong> Bot sam wyjmuje kilof z paska do ręki i dobiera narzędzie do bloku.</li>
-              <li><strong>Automatyczne Efficiency.</strong> Poziom Efficiency kilofa, łopaty i siekiery wykrywa się sam (wersje 1.8.9 – 1.21.1).</li>
-              <li><strong>Zbieranie dropu.</strong> Po wykopaniu bot podchodzi i podnosi to, co wypadło.</li>
-              <li><strong>Tryb Anti-Xray, Auto-Jedzenie i Auto-Naprawa kilofa</strong> oraz omijanie lawy i wody.</li>
-              <li><strong>Sterowanie Baritone przez /msg</strong> z gry (opcjonalnie, tylko dla wskazanego nicku).</li>
-              <li><strong>Wybór wersji gry z opisem.</strong> Wersja 1.20.4 jest oznaczona jako ta z najlepszą skutecznością Baritone.</li>
-              <li><strong>Panel funkcji grupowych w zakładce Chat Grupowy.</strong> Zaznaczasz, których botów dotyczy zmiana, i zarządzasz nimi razem: połącz i rozłącz, Anti-AFK, Auto-Reconnect, Auto-Join, KillAura.</li>
-              <li><strong>Baritone dla wielu botów naraz.</strong> Start, pauza, wznowienie i stop dla zaznaczonych botów, z wyborem bloków z katalogu i własną komendą.</li>
-              <li><strong>Wiadomości tylko do wybranych botów</strong> (obok czatu do wszystkich).</li>
-              <li><strong>Szersze pole czatu grupowego</strong> na całą szerokość panelu.</li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Baritone – autonomiczne kopanie.</strong> Bot sam szuka rud i kopie wybrane surowce (diamenty, żelazo, netherite, drewno i wiele innych) oraz drąży tunele i podąża za graczem.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Katalog ponad 90 bloków.</strong> Zaznacz dowolne bloki z listy, a bot będzie kopał tylko to, co wybierzesz.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Prosty panel Baritone.</strong> Czytelny układ, start jednym kliknięciem, pauza i zatrzymanie oraz ustawienia opisane po polsku.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Auto-Narzędzia.</strong> Bot sam wyjmuje kilof z paska do ręki i dobiera narzędzie do bloku.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Automatyczne Efficiency.</strong> Poziom Efficiency kilofa, łopaty i siekiery wykrywa się sam (wersje 1.8.9 – 1.21.1).</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Zbieranie dropu.</strong> Po wykopaniu bot podchodzi i podnosi to, co wypadło.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Tryb Anti-Xray, Auto-Jedzenie i Auto-Naprawa kilofa</strong> oraz omijanie lawy i wody.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Sterowanie Baritone przez /msg</strong> z gry (opcjonalnie, tylko dla wskazanego nicku).</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Wybór wersji gry z opisem.</strong> Wersja 1.20.4 jest oznaczona jako ta z najlepszą skutecznością Baritone.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Panel funkcji grupowych w zakładce Chat Grupowy.</strong> Zaznaczasz, których botów dotyczy zmiana, i zarządzasz nimi razem: połącz i rozłącz, Anti-AFK, Auto-Reconnect, Auto-Join, KillAura.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Baritone dla wielu botów naraz.</strong> Start, pauza, wznowienie i stop dla zaznaczonych botów, z wyborem bloków z katalogu i własną komendą.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Wiadomości tylko do wybranych botów</strong> (obok czatu do wszystkich).</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Szersze pole czatu grupowego</strong> na całą szerokość panelu.</span></li>
             </ul>
           </div>
 
           <div class="news-col">
-            <h4 class="news-col-title fixed">🛠️ Naprawiono</h4>
+            <h4 class="news-col-title fixed">
+              <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              <span>Naprawiono</span>
+            </h4>
             <ul class="news-list">
-              <li>Bot nie lewituje już po wejściu na rośliny, półbloki, płytki i ściółkę; grawitacja i trasa działają poprawnie.</li>
-              <li>Poprawione kopanie celów, między innymi diamentów, które wcześniej sprawiały botowi problem.</li>
-              <li>Bot zbiera wykopane przedmioty (np. żelazo), zamiast je zostawiać.</li>
-              <li>Mniej zawieszeń bota podczas kopania.</li>
-              <li>Usunięto ciągłe komunikaty na czacie o znalezionych i wykopanych blokach.</li>
-              <li>Poprawione ikony w katalogu bloków (brak pustych kwadratów w Windows).</li>
-              <li>Nazwa zakładki zmieniona na „Chat Grupowy”.</li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Bot nie lewituje już po wejściu na rośliny, półbloki, płytki i ściółkę; grawitacja i trasa działają poprawnie.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Poprawione kopanie celów, między innymi diamentów, które wcześniej sprawiały botowi problem.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Bot zbiera wykopane przedmioty (np. żelazo), zamiast je zostawiać.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Mniej zawieszeń bota podczas kopania.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Usunięto ciągłe komunikaty na czacie o znalezionych i wykopanych blokach.</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Poprawione ikony w katalogu bloków (brak pustych kwadratów w Windows).</span></li>
+              <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Nazwa zakładki zmieniona na „Chat Grupowy”.</span></li>
             </ul>
           </div>
+        </div>
+      </div>
+
+      <div class="section-cta-banner">
+        <div class="section-cta-text">
+          <h3>Przetestuj nowe Baritone i Chat Grupowy już dziś</h3>
+          <p>Dostępne w pakiecie testowym już od 2.50 PLN za 1 dzień.</p>
+        </div>
+        <div class="section-cta-actions">
+          <a href="#editions" class="btn btn-primary btn-glow" data-nav="editions">
+            <span>Wybierz Pakiet i Kup</span>
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ===== HOW IT WORKS ===== -->
   <section class="steps-section" id="how-it-works" data-page="how-it-works">
     <div class="container">
       <div class="section-header">
@@ -388,35 +493,58 @@
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">01</div>
-          <div class="step-icon">📦</div>
-          <h4>Wybierz Wersję</h4>
-          <p>Wybierz wersję bota (Standard Node.js lub PRO Rust) oraz preferowany okres licencji.</p>
+          <div class="step-icon" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </div>
+          <h4>Wybierz Wersję i Okres</h4>
+          <p>Wybierz wersję bota (Standard Node.js lub PRO Rust) oraz preferowany okres licencji (1, 7 lub 30 dni).</p>
         </div>
 
         <div class="step-card">
           <div class="step-num">02</div>
-          <div class="step-icon">💳</div>
-          <h4>Płatność Online lub Ticket</h4>
-          <p>Kup licencję natychmiast przez Stripe (BLIK / Karta) lub dołącz na Discord i utwórz zgłoszenie na kanale #ticket-bot.</p>
+          <div class="step-icon" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </div>
+          <h4>Skopiuj i Wklej Kod HWID</h4>
+          <p>W formularzu zamówienia skopiuj 1-linijkową komendę PowerShell (bez pobierania plików!) i wklej kod HWID swojego komputera.</p>
         </div>
 
         <div class="step-card">
           <div class="step-num">03</div>
-          <div class="step-icon">📋</div>
-          <h4>Wklej Kod HWID</h4>
-          <p>Pobierz z formularza 1-klikowy sprawdzacz HWID (.exe), który sam skopiuje Twój unikalny identyfikator komputera!</p>
+          <div class="step-icon" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <h4>Bezpieczna Płatność Online</h4>
+          <p>Opłać licencję natychmiast przez Stripe (BLIK, Karta, Apple Pay) lub załóż ticket na Discordzie na kanale #ticket-bot.</p>
         </div>
 
         <div class="step-card">
           <div class="step-num">04</div>
-          <div class="step-icon">🚀</div>
+          <div class="step-icon" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+          </div>
           <h4>Automatyczna Aktywacja</h4>
-          <p>Po wpłacie system natychmiast aktywuje Twoją licencję i udostępnia pobieranie instalatora – bot działa od razu!</p>
+          <p>Po wpłacie system natychmiast aktywuje Twoją licencję w bazie i udostępnia pobieranie instalatora – bot działa od razu!</p>
+        </div>
+      </div>
+
+      <div class="section-cta-banner">
+        <div class="section-cta-text">
+          <h3>Cały proces zajmuje mniej niż 2 minuty</h3>
+          <p>Wybierz pakiet w cenniku lub otwórz formularz zamówienia od razu.</p>
+        </div>
+        <div class="section-cta-actions">
+          <a href="#editions" class="btn btn-secondary" data-nav="editions">Przejdź do Cennika</a>
+          <button type="button" class="btn btn-primary btn-glow" onclick="openOrderModal('rust')">
+            <span>Otwórz Formularz Zamówienia</span>
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ===== FAQ ===== -->
   <section class="faq-section" id="faq" data-page="faq">
     <div class="container">
       <div class="section-header">
@@ -426,9 +554,11 @@
 
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <span>Czy bot działa na serwerach Non-Premium i Premium?</span>
-            <span class="faq-toggle">+</span>
+            <span class="faq-toggle" aria-hidden="true">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><line class="faq-v" x1="12" y1="5" x2="12" y2="19"/></svg>
+            </span>
           </button>
           <div class="faq-answer">
             <p>Tak! Obie wersje bota obsługują zarówno konta i serwery Non-Premium (dowolny nick, automatyczna rejestracja/logowanie), jak i serwery z autoryzacją online.</p>
@@ -436,64 +566,94 @@
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <span>Jak działa licencja HWID i co jeśli zmienię komputer?</span>
-            <span class="faq-toggle">+</span>
+            <span class="faq-toggle" aria-hidden="true">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><line class="faq-v" x1="12" y1="5" x2="12" y2="19"/></svg>
+            </span>
           </button>
           <div class="faq-answer">
-            <p>Licencja powiązana jest z unikalnym sprzętowym identyfikatorem komputera (płyta główna/BIOS). W przypadku wymiany podzespołów lub komputera wystarczy dołączyć na nasz Discord i otworzyć ticket na kanale <strong>#ticket-bot</strong> – licencja zostanie natychmiast przepisana na Twój nowy sprzęt.</p>
+            <p>Licencja powiązana jest z unikalnym sprzętowym identyfikatorem komputera (płyta główna/BIOS). W przypadku wymiany podzespołów lub komputera wystarczy dołączyć na nasz Discord i otworzyć ticket na kanale <strong>#ticket-bot</strong> lub napisać na nasz e-mail – licencja zostanie bezpłatnie przepisana na Twój nowy sprzęt.</p>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <span>Co się dzieje po upływie terminu licencji?</span>
-            <span class="faq-toggle">+</span>
+            <span class="faq-toggle" aria-hidden="true">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><line class="faq-v" x1="12" y1="5" x2="12" y2="19"/></svg>
+            </span>
           </button>
           <div class="faq-answer">
-            <p>Zgodnie z systemem bezpieczeństwa, po zakończeniu ważności licencji program natychmiast zatrzymuje wszystkie boty i wyświetla na ekranie okno z nowym kodem HWID do przedłużenia, który jest automatycznie kopiowany do Twojego schowka.</p>
+            <p>Zgodnie z systemem bezpieczeństwa, po zakończeniu ważności licencji program natychmiast zatrzymuje wszystkie boty i wyświetla na ekranie okno z kodem HWID do przedłużenia, który jest automatycznie kopiowany do Twojego schowka.</p>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <span>Dlaczego wersja w języku Rust jest tak polecana?</span>
-            <span class="faq-toggle">+</span>
+            <span class="faq-toggle" aria-hidden="true">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><line class="faq-v" x1="12" y1="5" x2="12" y2="19"/></svg>
+            </span>
           </button>
           <div class="faq-answer">
-            <p>Język Rust kompiluje się bezpośrednio do kodu maszynowego bez powolnej wirtualnej maszyny. Dzięki temu bot zużywa jedynie ułamek pamięci RAM (~15 MB zamiast 250 MB) i pozwala uruchomić nawet 50-100 botów jednocześnie na zwykłym domowym komputerze bez żadnych zacięć.</p>
+            <p>Język Rust kompiluje się bezpośrednio do natywnego kodu maszynowego bez ciężkiego środowiska uruchomieniowego. Dzięki temu bot zużywa jedynie ułamek pamięci RAM (śr. ~15 MB zamiast ~200 MB w Node.js) i pozwala uruchomić nawet 50–100+ botów jednocześnie na zwykłym domowym komputerze bez żadnych zacięć.</p>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <span>Czy bot posiada zabezpieczenia przed wykryciem (Anti-Ban)?</span>
-            <span class="faq-toggle">+</span>
+            <span class="faq-toggle" aria-hidden="true">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><line class="faq-v" x1="12" y1="5" x2="12" y2="19"/></svg>
+            </span>
           </button>
           <div class="faq-answer">
             <p>Tak, bot posiada losowe opóźnienia pakietów, ludzkie ruchy głową i ciałem (Anti-AFK), wsparcie dla rotacji proxy SOCKS5 (każdy bot z osobnym adresem IP) oraz omijanie zabezpieczeń CAPTCHA i menu logowania serwerów.</p>
           </div>
         </div>
       </div>
+
+      <div class="section-cta-banner">
+        <div class="section-cta-text">
+          <h3>Wszystko jasne? Możesz zaczynać!</h3>
+          <p>Wybierz pakiet w cenniku lub zapytaj nasz zespół bezpośrednio na Discordzie.</p>
+        </div>
+        <div class="section-cta-actions">
+          <a href="https://discord.gg/KyvwQR3mU" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-discord-nav">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Zapytaj na Discordzie</span>
+          </a>
+          <a href="#editions" class="btn btn-primary btn-glow" data-nav="editions">
+            <span>Wybierz Pakiet i Kup</span>
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="modal-overlay" id="order-modal-overlay" style="display: none;">
+  <!-- ===== ORDER MODAL ===== -->
+  <div class="modal-overlay" id="order-modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="order-modal-heading">
     <div class="order-modal glass-card">
       <div class="modal-header">
         <div class="modal-title-box">
-          <span class="modal-icon">🛒</span>
+          <span class="modal-icon" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          </span>
           <div>
-            <h3>Zamówienie Licencji Bota</h3>
-            <p id="modal-edition-subtitle">Wybierz licencję i opłać bezpiecznie online</p>
+            <h3 id="order-modal-heading">Zamówienie Licencji Bota</h3>
+            <p id="modal-edition-subtitle">Wybierz pakiet, wklej HWID i opłać bezpiecznie przez Stripe</p>
           </div>
         </div>
-        <button type="button" class="btn-close" onclick="closeOrderModal()">✕</button>
+        <button type="button" class="btn-close" onclick="closeOrderModal()" aria-label="Zamknij okno zamówienia">
+          <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <div class="modal-body">
-        <form id="order-form">
-          
+        <form id="order-form" novalidate>
+
           <div class="form-group">
             <label>Wybrana Wersja Bota:</label>
             <div class="edition-toggle-pills">
@@ -501,87 +661,133 @@
                 <input type="radio" name="order-edition" value="node" id="radio-edition-node">
                 <span class="pill-content">
                   <strong>Standard (Node.js)</strong>
-                  <small>Wersja Klasyczna</small>
+                  <small>Wersja Klasyczna • 1–3 boty</small>
                 </span>
               </label>
 
               <label class="pill-option">
                 <input type="radio" name="order-edition" value="rust" id="radio-edition-rust" checked>
                 <span class="pill-content premium-pill">
-                  <strong>VectorMc PRO (Rust) 👑</strong>
-                  <small>Wersja Premium</small>
+                  <strong>
+                    <span>VectorMc PRO (Rust)</span>
+                    <svg class="svg-icon svg-icon-sm text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                  </strong>
+                  <small>Wersja Premium • 50–100+ botów</small>
                 </span>
               </label>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="order-duration">Okres Licencji:</label>
-            <select id="order-duration">
-              <option value="1d">1 Dzień (Testowa)</option>
-              <option value="7d">7 Dni (1 Tydzień)</option>
-              <option value="30d" selected>30 Dni (1 Miesiąc)</option>
-            </select>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="order-duration">Okres Licencji:</label>
+              <select id="order-duration">
+                <option value="1d">1 Dzień (Testowa)</option>
+                <option value="7d">7 Dni (1 Tydzień)</option>
+                <option value="30d" selected>30 Dni (1 Miesiąc)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="order-client-nick">Twój Nick / Discord <span class="required-star">*</span></label>
+              <input type="text" id="order-client-nick" placeholder="Wpisz swój Nick lub Discord" autocomplete="username" required>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="order-client-nick">Twój Nick / Discord:</label>
-            <input type="text" id="order-client-nick" placeholder="Wpisz swój Nick lub Discord" autocomplete="off" required>
+            <label for="order-client-email">Twój Adres E-mail (potwierdzenie i paragon Stripe) <span class="required-star">*</span></label>
+            <input type="email" id="order-client-email" placeholder="np. twoj@email.pl" autocomplete="email" required>
           </div>
 
           <div class="form-group">
-            <label for="order-client-email">Twój Adres E-mail (do potwierdzenia i paragonu Stripe):</label>
-            <input type="email" id="order-client-email" placeholder="Wpisz swój adres e-mail" autocomplete="off">
-          </div>
-
-          <div class="form-group">
-            <label for="order-hwid">Twój Kod HWID komputera (do natychmiastowej aktywacji):</label>
+            <label for="order-hwid">Twój Kod HWID komputera (do aktywacji) <span class="required-star">*</span></label>
             <div class="input-with-btn">
               <input type="text" id="order-hwid" class="mono" placeholder="Wklej swój kod HWID" autocomplete="off" required>
-              <button type="button" class="btn btn-paste" id="btn-paste-order-hwid">📋 Wklej</button>
-            </div>
-            <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="/downloads/Pobierz_HWID.exe" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 170px; text-align: center; font-size: 11.5px; padding: 7px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; border-color: rgba(59, 130, 246, 0.45); background: rgba(59, 130, 246, 0.12); color: #60a5fa;" download="Pobierz_HWID.exe">
-                <span>📥 Pobierz Sprawdzacz HWID (.exe)</span>
-              </a>
-              <a href="/downloads/Pobierz_HWID.bat" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 140px; text-align: center; font-size: 11.5px; padding: 7px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;" download="Pobierz_HWID.bat">
-                <span>⚡ Skrypt .bat</span>
-              </a>
-              <button type="button" id="btn-copy-hwid-cmd" class="btn btn-secondary btn-sm" style="font-size: 11.5px; padding: 7px 12px; color: var(--text-muted);" title="Skopiuj 1-linijkową komendę do PowerShell">
-                📋 Komenda PowerShell
+              <button type="button" class="btn btn-paste" id="btn-paste-order-hwid">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span>Wklej</span>
               </button>
             </div>
-            <small id="hwid-cmd-tooltip" style="color: #38bdf8; font-size: 11px; margin-top: 6px; display: block;">
-              💡 <em>Nie znasz swojego HWID? Kliknij przycisk powyżej, aby pobrać lekki sprawdzacz (5 KB) lub skopiować 1 komendę. Program sam skopiuje Twój kod HWID do schowka!</em>
-            </small>
+
+            <div class="hwid-helper-box">
+              <div class="hwid-primary-row">
+                <button type="button" id="btn-copy-hwid-cmd" class="btn-powershell-primary" title="Skopiuj bezpieczną 1-linijkową komendę PowerShell (bez pobierania plików)">
+                  <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  <span>Skopiuj komendę PowerShell (Zalecane – bez pobierania)</span>
+                </button>
+              </div>
+              <small id="hwid-cmd-tooltip" class="hwid-tooltip">
+                Kliknij przycisk powyżej, otwórz Windows PowerShell (Win+X), wklej (Ctrl+V) i naciśnij Enter – kod HWID sam skopiuje się do schowka.
+              </small>
+              <div class="hwid-alt-links">
+                <span>Alternatywnie pobierz narzędzie:</span>
+                <a href="/downloads/Pobierz_HWID.exe" class="hwid-alt-link" download="Pobierz_HWID.exe">
+                  <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Sprawdzacz .exe (5 KB)</span>
+                </a>
+                <a href="/downloads/Pobierz_HWID.bat" class="hwid-alt-link" download="Pobierz_HWID.bat">
+                  <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Skrypt .bat</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div style="margin: 24px 0 16px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 14px; padding: 18px; text-align: center;">
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px;">
-              <span style="font-size: 18px;">⚡</span>
-              <strong style="color: #60a5fa; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Błyskawiczna Płatność & Auto-Aktywacja</strong>
+          <div id="order-form-error" class="order-error-banner" role="alert">
+            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="order-form-error-text"></span>
+          </div>
+
+          <div class="checkout-box">
+            <div class="order-summary-bar" id="order-summary-bar">
+              <div class="summary-meta">
+                <small>Wybrany pakiet</small>
+                <strong id="order-summary-label">VectorMc PRO (Rust) • 30 Dni</strong>
+              </div>
+              <div class="summary-price-tag">
+                <small>Do zapłaty</small>
+                <strong id="order-summary-price">20 PLN</strong>
+              </div>
             </div>
 
-            <button type="button" class="btn btn-primary btn-glow btn-block" id="btn-pay-stripe" style="font-size: 15px; padding: 15px; font-weight: 800;">
-              💳 ZAPŁAĆ BEZPIECZNIE PRZEZ STRIPE (BLIK / KARTA)
+            <button type="button" class="btn btn-primary btn-glow btn-block btn-stripe-pay" id="btn-pay-stripe">
+              <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span id="btn-pay-stripe-label">ZAPŁAĆ 20 PLN PRZEZ STRIPE (BLIK / KARTA)</span>
             </button>
-            
-            <div style="display: flex; justify-content: center; gap: 14px; margin-top: 10px; font-size: 11.5px; color: var(--text-muted);">
-              <span>🔒 100% Bezpieczne szyfrowanie</span>
-              <span>•</span>
-              <span>⚡ Aktywacja w 1 sekundę</span>
-              <span>•</span>
-              <span>📱 BLIK, Karta, Apple Pay</span>
+
+            <div class="trust-badges-row">
+              <span>
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Szyfrowanie SSL / Stripe
+              </span>
+              <span>
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Aktywacja w 1 sekundę
+              </span>
+              <span>
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                BLIK, Karta, Apple Pay
+              </span>
             </div>
-            <div id="stripe-loading-msg" style="display: none; color: #38bdf8; font-size: 13px; margin-top: 10px; font-weight: 600;">
-              ⏳ Łączenie ze Stripe Checkout... Proszę czekać...
+
+            <div id="stripe-loading-msg" class="stripe-loading-msg">
+              Łączenie ze Stripe Checkout... Proszę czekać...
             </div>
           </div>
 
-          <div style="text-align: center; margin-top: 16px; font-size: 12.5px; color: var(--text-muted);">
-            Masz pytania, problem lub chcesz zapłacić inną metodą? <br>
-            <a href="https://discord.gg/KyvwQR3mU" target="_blank" style="color: #818cf8; font-weight: 700; text-decoration: underline; display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;">
-              <span>💬 Otwórz ticket na naszym Discordzie (#ticket-bot)</span>
+          <p class="modal-legal-note">
+            Przechodząc do płatności akceptujesz
+            <button type="button" class="inline-legal-btn" data-legal="terms">Regulamin</button>,
+            <button type="button" class="inline-legal-btn" data-legal="privacy">Politykę prywatności</button>
+            oraz
+            <button type="button" class="inline-legal-btn" data-legal="refunds">Zasady zwrotów</button>.
+          </p>
+
+          <div class="modal-discord-fallback">
+            Inna metoda płatności lub pytanie?
+            <a href="https://discord.gg/KyvwQR3mU" target="_blank" rel="noopener noreferrer">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Otwórz ticket na Discordzie (#ticket-bot)</span>
             </a>
           </div>
 
@@ -590,30 +796,111 @@
     </div>
   </div>
 
+  <!-- ===== LEGAL MODAL ===== -->
+  <div class="modal-overlay legal-modal-overlay" id="legal-modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal glass-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <span class="modal-icon" aria-hidden="true">
+            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <div>
+            <h3 id="legal-modal-title">Informacje Prawne</h3>
+            <p id="legal-modal-subtitle">Dokumenty i zasady sprzedaży licencji VectorMc</p>
+          </div>
+        </div>
+        <button type="button" class="btn-close" id="btn-close-legal" aria-label="Zamknij okno dokumentów prawnych">
+          <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="legal-tabs" role="tablist">
+        <button type="button" class="legal-tab-btn" data-legal-tab="terms" role="tab">Regulamin</button>
+        <button type="button" class="legal-tab-btn" data-legal-tab="privacy" role="tab">Polityka prywatności</button>
+        <button type="button" class="legal-tab-btn" data-legal-tab="refunds" role="tab">Zwroty i reklamacje</button>
+      </div>
+
+      <div class="legal-content" id="legal-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-brand">
-        <div class="logo-icon">⚡</div>
-        <div>
-          <h3>VectorMc Bot Suite</h3>
-          <p>Niezależne, profesjonalne oprogramowanie do automatyzacji Minecraft.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="logo-icon" aria-hidden="true">
+              <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <h3>VectorMc Bot Suite</h3>
+              <p>Niezależne oprogramowanie do automatyzacji Minecraft (Node.js &amp; Rust).</p>
+              <p class="footer-seller-meta">
+                <strong>Sprzedawca:</strong> <span id="footer-seller-info">VectorMc Team – sprzedaż cyfrowych licencji oprogramowania</span><br>
+                Bezpieczne płatności realizowane przez Stripe (BLIK, Karta, Apple Pay).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Informacje Prawne</h4>
+          <ul class="footer-list">
+            <li>
+              <button type="button" class="footer-link-btn" data-legal="terms">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Regulamin sklepu</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="footer-link-btn" data-legal="privacy">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                <span>Polityka prywatności (RODO)</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="footer-link-btn" data-legal="refunds">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>Zasady zwrotów i reklamacji</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kontakt &amp; Wsparcie</h4>
+          <ul class="footer-list">
+            <li>
+              <a href="https://discord.gg/KyvwQR3mU" target="_blank" rel="noopener noreferrer" class="footer-contact-link">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Discord: Oficjalny Serwer (#ticket-bot)</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:kontakt@vectormc.pl" id="footer-email-link" class="footer-contact-link">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span id="footer-email-text">E-mail: kontakt@vectormc.pl</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://t.me/VectorMcBot" id="footer-telegram-link" target="_blank" rel="noopener noreferrer" class="footer-contact-link">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span id="footer-telegram-text">Telegram: @VectorMcBot</span>
+              </a>
+            </li>
+          </ul>
+          <p class="footer-support-note">Najszybszą pomoc techniczną oraz przeniesienie licencji HWID uzyskasz na Discordzie na kanale <strong>#ticket-bot</strong> lub przez e-mail.</p>
         </div>
       </div>
 
-      <div class="footer-links">
-        <div>
-          <h4>Wsparcie & Pomoc Discord</h4>
-          <p><a href="https://discord.gg/KyvwQR3mU" target="_blank" style="color: #60a5fa; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;"><span>💬 Oficjalny Serwer Discord</span></a></p>
-          <p style="color: var(--text-muted); font-size: 12.5px;">W razie problemu, pytań lub błędu stwórz zgłoszenie na kanale <strong>#ticket-bot</strong> – zespół VectorMc pomoże natychmiast!</p>
-        </div>
+      <div class="footer-bottom">
+        <p>© 2026 VectorMc. Wszystkie prawa zastrzeżone. Minecraft jest znakiem towarowym Mojang AB / Microsoft – projekt VectorMc nie jest powiązany z Mojang AB.</p>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 VectorMc. Wszystkie prawa zastrzeżone. Minecraft jest znakiem towarowym Mojang AB / Microsoft.</p>
     </div>
   </footer>
 
-  <script src="prices_config.js?v=3.5"></script>
-  <script src="script.js?v=3.5"></script>
+  <script src="prices_config.js?v=4.0"></script>
+  <script src="script.js?v=4.0"></script>
 </body>
 </html>

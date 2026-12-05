@@ -260,6 +260,14 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
 
+  if (pathname === '/health' && (method === 'GET' || method === 'HEAD')) {
+    if (method === 'HEAD') {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end();
+    }
+    return sendJSON(res, 200, { status: 'ok', service: 'vectormc-shop' });
+  }
+
   let bodyStr = '';
   req.on('data', chunk => {
     bodyStr += chunk;

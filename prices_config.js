@@ -22,14 +22,16 @@ const SHOP_CONFIG = {
     notifyOnPayment: true
   },
 
-  // 3. DANE KONTAKTOWE & WSPARCIE DISCORD
+  // 3. DANE KONTAKTOWE, SPRZEDAWCA & WSPARCIE
   contact: {
     authorName: "VectorMc Team",
+    sellerInfo: "VectorMc Team – sprzedaż cyfrowych licencji oprogramowania",
+    email: "kontakt@vectormc.pl",
     discordNick: "VectorMc Support",
     discordServerInvite: "https://discord.gg/KyvwQR3mU",
     ticketChannel: "ticket-bot",
     telegram: "@VectorMcBot",
-    contactNote: "W razie pytań, problemów lub płatności alternatywnych dołącz do Discorda i stwórz zgłoszenie na kanale #ticket-bot!"
+    contactNote: "W razie pytań, problemów lub płatności alternatywnych dołącz do Discorda (#ticket-bot) lub napisz na e-mail."
   },
 
   // 4. CENY: WERSJA ZWYKŁA (Node.js Edition - mc-bot-node)
