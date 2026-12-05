@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4.3">
+  <link rel="stylesheet" href="style.css?v=4.4">
 </head>
 <body>
 
@@ -266,6 +266,11 @@
             </li>
           </ul>
 
+          <div class="card-tip-box">
+            <strong>Świetny wybór na start</strong>
+            <p>Wystarczy na 1–3 konta, pełne Baritone i Web GUI. W każdej chwili możesz przesiąść się na wersję PRO (Rust) dla 50–100+ botów.</p>
+          </div>
+
           <div class="card-action">
             <button type="button" class="btn btn-secondary btn-block" onclick="openOrderModal('node')">
               <span>Wybierz Wersję Standard (Node.js)</span>
@@ -302,7 +307,7 @@
             </li>
             <li>
               <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-              <span><strong>Multi-Bot bez ograniczeń</strong> – odpalaj 10, 50, a nawet 100+ botów na jednym PC!</span>
+              <span><strong>Multi-Bot (50 – 100+ botów)</strong> – brak limitu w licencji, ogranicza Cię wyłącznie sprzęt PC!</span>
             </li>
             <li>
               <span class="check-icon gold" aria-hidden="true"><svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
@@ -346,6 +351,50 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- Metody płatności -->
+      <div class="payment-trust-strip">
+        <div class="payment-methods-list">
+          <span class="pay-pill">BLIK</span>
+          <span class="pay-pill">Visa / Mastercard</span>
+          <span class="pay-pill">Apple Pay</span>
+          <span class="pay-pill">Google Pay</span>
+        </div>
+        <div class="payment-trust-note">
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Bezpieczne płatności <strong>Stripe</strong> • Automatyczna aktywacja licencji HWID w 1 sekundę</span>
+        </div>
+      </div>
+
+      <!-- Wymagania systemowe i kompatybilność -->
+      <div class="sysreq-box glass-card">
+        <div class="sysreq-head">
+          <span class="section-tag">KOMPATYBILNOŚĆ</span>
+          <h3>Wymagania Systemowe i Wspierane Wersje</h3>
+        </div>
+        <div class="sysreq-grid">
+          <div class="sysreq-item">
+            <span class="sysreq-label">System operacyjny</span>
+            <strong>Windows 10 / Windows 11 (64-bit)</strong>
+            <small>Dedykowany instalator .EXE + Edge App Mode</small>
+          </div>
+          <div class="sysreq-item">
+            <span class="sysreq-label">Wersje Minecraft</span>
+            <strong>1.8.9 – 1.21.1</strong>
+            <small>1.20.4 zalecana dla najlepszej skuteczności Baritone</small>
+          </div>
+          <div class="sysreq-item">
+            <span class="sysreq-label">Tryby serwerów</span>
+            <strong>Non-Premium &amp; Premium</strong>
+            <small>Automatyczne /register, /login i omijanie lobby</small>
+          </div>
+          <div class="sysreq-item">
+            <span class="sysreq-label">Pamięć RAM i sieć</span>
+            <strong>~15 MB (PRO) / ~200 MB (Std)</strong>
+            <small>Stałe łącze • opcjonalne proxy SOCKS5 / SOCKS4</small>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -501,6 +550,16 @@
               <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Poprawione ikony w katalogu bloków (brak pustych kwadratów w Windows).</span></li>
               <li><svg class="svg-icon svg-icon-sm news-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Nazwa zakładki zmieniona na „Chat Grupowy”.</span></li>
             </ul>
+
+            <div class="news-summary-box">
+              <h5>Podsumowanie aktualizacji</h5>
+              <div class="news-summary-rows">
+                <div><span>Dostępność</span><strong>VectorMc PRO &amp; Standard</strong></div>
+                <div><span>Wersje Minecraft</span><strong>1.8.9 – 1.21.1 (zalecana 1.20.4)</strong></div>
+                <div><span>System</span><strong>Windows 10 / 11 (64-bit)</strong></div>
+                <div><span>Koszt aktualizacji</span><strong class="text-green">Bezpłatna dla aktywnych licencji</strong></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -953,7 +1012,7 @@
     </div>
   </footer>
 
-  <script src="prices_config.js?v=4.3"></script>
-  <script src="script.js?v=4.3"></script>
+  <script src="prices_config.js?v=4.4"></script>
+  <script src="script.js?v=4.4"></script>
 </body>
 </html>
