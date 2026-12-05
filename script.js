@@ -520,7 +520,124 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ===== SCREENSHOT GALLERY & LIGHTBOX =====
+  const galleryShots = [
+    {
+      src: 'screenshots/screen-panel.png',
+      alt: 'VectorMc PRO – Panel Główny, Konsola Serwera na Żywo i Baritone',
+      caption: 'Panel Główny – Konsola Serwera na Żywo, Baritone (diamenty/rudy), Anti-AFK i Auto-Spam'
+    },
+    {
+      src: 'screenshots/screen-group.png',
+      alt: 'VectorMc PRO – Chat Grupowy i Panel Funkcji Grupowych Multi-Bot',
+      caption: 'Chat Grupowy – Zbiorczy czat Multi-Bot oraz grupowe sterowanie Baritone, Anti-AFK i KillAurą'
+    },
+    {
+      src: 'screenshots/screen-connect.png',
+      alt: 'VectorMc PRO – Formularz połączenia bota z Auto-Join, Trybem Ghost i Proxy',
+      caption: 'Konfiguracja Bota – wybór wersji (1.20.4 zalecana), inteligentny Auto-Join, Tryb Ghost 24/7 i Proxy'
+    },
+    {
+      src: 'screenshots/screen-webhook.png',
+      alt: 'VectorMc PRO – Powiadomienia Discord Webhook o statusie i saldzie konta',
+      caption: 'Discord Webhook – powiadomienia o dołączeniu, kickach oraz cykliczne sprawdzanie stanu konta ($)'
+    }
+  ];
+
+  let activeShotIndex = 0;
+  const galleryMainImg = document.getElementById('gallery-main-img');
+  const galleryMainCaption = document.getElementById('gallery-main-caption');
+  const galleryTabs = document.querySelectorAll('.gallery-tab');
+  const galleryThumbs = document.querySelectorAll('.gallery-thumb');
+  const galleryZoomBtn = document.getElementById('gallery-zoom-btn');
+  const galleryMainTrigger = document.getElementById('gallery-main-trigger');
+  const lightboxOverlay = document.getElementById('lightbox-overlay');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const btnCloseLightbox = document.getElementById('btn-close-lightbox');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+
+  function setActiveShot(index) {
+    activeShotIndex = (index + galleryShots.length) % galleryShots.length;
+    const shot = galleryShots[activeShotIndex];
+    if (galleryMainImg) {
+      galleryMainImg.src = shot.src;
+      galleryMainImg.alt = shot.alt;
+    }
+    if (galleryMainCaption) galleryMainCaption.textContent = shot.caption;
+    if (lightboxImg && lightboxOverlay && lightboxOverlay.style.display !== 'none') {
+      lightboxImg.src = shot.src;
+      lightboxImg.alt = shot.alt;
+    }
+    if (lightboxCaption && lightboxOverlay && lightboxOverlay.style.display !== 'none') {
+      lightboxCaption.textContent = shot.caption;
+    }
+    galleryTabs.forEach(tab => {
+      const match = Number(tab.getAttribute('data-shot')) === activeShotIndex;
+      tab.classList.toggle('active', match);
+      tab.setAttribute('aria-selected', match ? 'true' : 'false');
+    });
+    galleryThumbs.forEach(thumb => {
+      const match = Number(thumb.getAttribute('data-shot')) === activeShotIndex;
+      thumb.classList.toggle('active', match);
+    });
+  }
+
+  function openLightbox() {
+    const shot = galleryShots[activeShotIndex];
+    if (lightboxImg) {
+      lightboxImg.src = shot.src;
+      lightboxImg.alt = shot.alt;
+    }
+    if (lightboxCaption) lightboxCaption.textContent = shot.caption;
+    if (lightboxOverlay) {
+      lightboxOverlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeLightbox() {
+    if (lightboxOverlay) {
+      lightboxOverlay.style.display = 'none';
+      if ((!orderModalOverlay || orderModalOverlay.style.display === 'none') &&
+          (!legalModalOverlay || legalModalOverlay.style.display === 'none')) {
+        document.body.style.overflow = '';
+      }
+    }
+  }
+
+  galleryTabs.forEach(tab => {
+    tab.addEventListener('click', () => setActiveShot(Number(tab.getAttribute('data-shot'))));
+  });
+  galleryThumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => setActiveShot(Number(thumb.getAttribute('data-shot'))));
+  });
+  if (galleryZoomBtn) galleryZoomBtn.addEventListener('click', openLightbox);
+  if (galleryMainTrigger) {
+    galleryMainTrigger.addEventListener('click', openLightbox);
+    galleryMainTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox();
+      }
+    });
+  }
+  if (btnCloseLightbox) btnCloseLightbox.addEventListener('click', closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => setActiveShot(activeShotIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => setActiveShot(activeShotIndex + 1));
+  if (lightboxOverlay) {
+    lightboxOverlay.addEventListener('click', (e) => {
+      if (e.target === lightboxOverlay) closeLightbox();
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
+    if (lightboxOverlay && lightboxOverlay.style.display !== 'none') {
+      if (e.key === 'Escape') { closeLightbox(); return; }
+      if (e.key === 'ArrowLeft') { setActiveShot(activeShotIndex - 1); return; }
+      if (e.key === 'ArrowRight') { setActiveShot(activeShotIndex + 1); return; }
+    }
     if (e.key !== 'Escape') return;
     if (legalModalOverlay && legalModalOverlay.style.display !== 'none') {
       closeLegalModal();
